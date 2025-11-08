@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Details</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  
+  <style>
+    body {
+      background: linear-gradient(-120deg, #9EFBD3, #57E9F2, #45D4FB);
+
+    }
+    .footer {
+      background-color: #343a40;
+      color: white; 
+      text-align: center;
+      padding: 20px 0;
+      height:15vh;
+      
+    }
+    .rough{
+      height: 75vh;
+    }
+  
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Student Record Management System</a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+            <a class="nav-link btn btn-primary mr-2" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link btn btn-secondary mr-2" href="student_details.html">All Students</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link btn btn-info mr-2" href="new_student.html">Add </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link btn btn-warning mr-2" href="search_student.html">Search </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+<div class="rough">
+  <div class="container mt-5">
+    <h1 class="text-center">Student Details</h1>
+    <br>
+    <br>
+    
+    <!-- Add New Student Form -->
+    <div class="card mb-4">
+      <div class="card-header">
+        Add New Students
+      </div>
+      <div class="card-body">
+        <form id="add-student-form">
+          <div class="form-row">
+            <div class="form-group col-md-6">
+              <label for="sid">Student ID</label>
+              <input type="number" class="form-control" id="sid" name="sid" required>
+            </div>
+            <div class="form-group col-md-6">
+              <label for="firstName">First Name</label>
+              <input type="text" class="form-control" id="firstName" name="firstName" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group col-md-6">
+              <label for="lastName">Last Name</label>
+              <input type="text" class="form-control" id="lastName" name="lastName" required>
+            </div>
+            <div class="form-group col-md-6">
+              <label for="email">Email</label>
+              <input type="email" class="form-control" id="email" name="email" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group col-md-6">
+              <label for="city">City</label>
+              <input type="text" class="form-control" id="city" name="city" required>
+            </div>
+            <div class="form-group col-md-6">
+              <label for="course">Course</label>
+              <input type="text" class="form-control" id="course" name="course" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group col-md-6">
+              <label for="guardian">Guardian</label>
+              <input type="text" class="form-control" id="guardian" name="guardian" required>
+            </div>
+            <div class="form-group col-md-6">
+              <label for="subject">Subject</label>
+              <input type="text" class="form-control" id="subject" name="subject" required>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Add Student</button>
+        </form>
+      </div>
+    </div>
+  </div>
+ </div>
+   <!-- Footer -->
+   <footer class="footer mt-auto py-3">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12">
+          <a href="https://www.facebook.com"><i class="fab fa-facebook fa-2x mr-3"></i></a>
+          <a href="https://www.instagram.com"><i class="fab fa-instagram fa-2x mr-3"></i></a>
+          <a href="https://www.linkedin.com"><i class="fab fa-linkedin fa-2x"></i></a>
+        </div>
+      </div>
+      <div class="row mt-2">
+        <div class="col-md-12">
+          <p>&copy; 2024 Manage Students. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS and dependencies -->
+  <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    $(document).ready(function() {
+      // Handle form submission for adding a new student
+      $('#add-student-form').on('submit', function(event) {
+        event.preventDefault();
+        
+        const studentData = {
+          sid: $('#sid').val(),
+          firstName: $('#firstName').val(),
+          lastName: $('#lastName').val(),
+          email: $('#email').val(),
+          city: $('#city').val(),
+          course: $('#course').val(),
+          guardian: $('#guardian').val(),
+          subject: $('#subject').val()
+        };
+
+        $.ajax({
+          url: '/api/students',
+          method: 'POST',
+          contentType: 'application/json',
+          data: JSON.stringify(studentData),
+          success: function(data) {
+            window.location.href = "student_details.html";
+          },
+          error: function(error) {
+            console.error('Error adding student:', error);
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

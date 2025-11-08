@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Management</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <!-- jQuery library -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <!-- Popper JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+  <!-- Bootstrap JS -->
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+  <style>
+    body {
+      background: linear-gradient(-120deg, #9EFBD3, #57E9F2, #45D4FB);
+    }
+    .footer {
+      background-color: #343a40;
+      color: white; 
+      text-align: center;
+      padding: 20px 0;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Student Record Management System</a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+            <a class="nav-link active btn btn-primary mr-2" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link btn btn-secondary mr-2" href="student_details.html">All Students</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link btn btn-success mr-2" href="new_student.html">Add </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link btn btn-warning" href="search_student.html">Search </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-5">
+    <h2>Search Students</h2>
+    <div class="form-group">
+      <input type="text" class="form-control mb-2" id="searchBySid" placeholder="Search by SID">
+      <button class="nav-link active btn btn-primary mr-2" onclick="searchBySid()">Search</button>
+      <div id="sidResults" class="mt-3"></div>
+      
+      <input type="text" class="form-control mb-2" id="searchByFirstName" placeholder="Search by First Name">
+      <button class="nav-link active btn btn-primary mr-2" onclick="searchByFirstName()">Search</button>
+      <div id="firstNameResults" class="mt-3"></div>
+      
+      <input type="text" class="form-control mb-2" id="searchByLastName" placeholder="Search by Last Name">
+      <button class="nav-link active btn btn-primary mr-2" onclick="searchByLastName()">Search</button>
+      <div id="lastNameResults" class="mt-3"></div>
+      
+      <input type="text" class="form-control mb-2" id="searchByEmail" placeholder="Search by Email">
+      <button class="nav-link active btn btn-primary mr-2" onclick="searchByEmail()">Search</button>
+      <div id="emailResults" class="mt-3"></div>
+      
+      <input type="text" class="form-control mb-2" id="searchByCity" placeholder="Search by City">
+      <button class="nav-link active btn btn-primary mr-2" onclick="searchByCity()">Search</button>
+      <div id="cityResults" class="mt-3"></div>
+      
+      <input type="text" class="form-control mb-2" id="searchByCourse" placeholder="Search by Course">
+      <button class="nav-link active btn btn-primary mr-2"onclick="searchByCourse()">Search</button>
+      <div id="courseResults" class="mt-3"></div>
+      
+      <input type="text" class="form-control mb-2" id="searchByGuardian" placeholder="Search by Guardian">
+      <button class="nav-link active btn btn-primary mr-2" onclick="searchByGuardian()">Search</button>
+      <div id="guardianResults" class="mt-3"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer mt-auto py-3">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12">
+          <a href="https://www.facebook.com"><i class="fab fa-facebook fa-2x mr-3"></i></a>
+          <a href="https://www.instagram.com"><i class="fab fa-instagram fa-2x mr-3"></i></a>
+          <a href="https://www.linkedin.com"><i class="fab fa-linkedin fa-2x"></i></a>
+        </div>
+      </div>
+      <div class="row mt-2">
+        <div class="col-md-12">
+          <p>&copy; 2024 Manage Students. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function searchBySid() {
+      const sid = $("#searchBySid").val();
+      $.ajax({
+        url: `/api/students/sid/${sid}`,
+        type: 'GET',
+        success: function(data) {
+          displayStudent(data, "#sidResults");
+        },
+        error: function(error) {
+          alert('Error finding student: ' + error.responseText);
+        }
+      });
+    }
+
+    function searchByFirstName() {
+      const firstName = $("#searchByFirstName").val();
+      $.ajax({
+        url: `/api/students/firstname/${firstName}`,
+        type: 'GET',
+        success: function(data) {
+          displayStudents(data, "#firstNameResults");
+        },
+        error: function(error) {
+          alert('Error finding students: ' + error.responseText);
+        }
+      });
+    }
+
+    function searchByLastName() {
+      const lastName = $("#searchByLastName").val();
+      $.ajax({
+        url: `/api/students/lastname/${lastName}`,
+        type: 'GET',
+        success: function(data) {
+          displayStudents(data, "#lastNameResults");
+        },
+        error: function(error) {
+          alert('Error finding students: ' + error.responseText);
+        }
+      });
+    }
+
+    function searchByEmail() {
+      const email = $("#searchByEmail").val();
+      $.ajax({
+        url: `/api/students/email/${email}`,
+        type: 'GET',
+        success: function(data) {
+          displayStudents(data, "#emailResults");
+        },
+        error: function(error) {
+          alert('Error finding students: ' + error.responseText);
+        }
+      });
+    }
+
+    function searchByCity() {
+      const city = $("#searchByCity").val();
+      $.ajax({
+        url: `/api/students/city/${city}`,
+        type: 'GET',
+        success: function(data) {
+          displayStudents(data, "#cityResults");
+        },
+        error: function(error) {
+          alert('Error finding students: ' + error.responseText);
+        }
+      });
+    }
+
+    function searchByCourse() {
+      const course = $("#searchByCourse").val();
+      $.ajax({
+        url: `/api/students/course/${course}`,
+        type: 'GET',
+        success: function(data) {
+          displayStudents(data, "#courseResults");
+        },
+        error: function(error) {
+          alert('Error finding students: ' + error.responseText);
+        }
+      });
+    }
+
+    function searchByGuardian() {
+      const guardian = $("#searchByGuardian").val();
+      $.ajax({
+        url: `/api/students/guardian/${guardian}`,
+        type: 'GET',
+        success: function(data) {
+          displayStudents(data, "#guardianResults");
+        },
+        error: function(error) {
+          alert('Error finding students: ' + error.responseText);
+        }
+      });
+    }
+
+    function displayStudent(student, target) {
+      $(target).html(`
+        <div class="student-info border p-3 mb-3">
+          <p><strong>ID:</strong> ${student.sid}</p>
+          <p><strong>First Name:</strong> ${student.firstName}</p>
+          <p><strong>Last Name:</strong> ${student.lastName}</p>
+          <p><strong>Email:</strong> ${student.email}</p>
+          <p><strong>City:</strong> ${student.city}</p>
+          <p><strong>Course:</strong> ${student.course}</p>
+          <p><strong>Guardian:</strong> ${student.guardian}</p>
+          <p><strong>Subject:</strong> ${student.subject}</p>
+        </div>
+      `);
+    }
+
+    function displayStudents(students, target) {
+      let content = '';
+      students.forEach(student => {
+        content += `
+          <div class="student-info border p-3 mb-3">
+            <p><strong>ID:</strong> ${student.sid}</p>
+            <p><strong>First Name:</strong> ${student.firstName}</p>
+            <p><strong>Last Name:</strong> ${student.lastName}</p>
+            <p><strong>Email:</strong> ${student.email}</p>
+            <p><strong>City:</strong> ${student.city}</p>
+            <p><strong>Course:</strong> ${student.course}</p>
+            <p><strong>Guardian:</strong> ${student.guardian}</p>
+            <p><strong>Subject:</strong> ${student.subject}</p>
+          </div>
+        `;
+      });
+      $(target).html(content);
+    }
+  </script>
+</body>
+</html>
